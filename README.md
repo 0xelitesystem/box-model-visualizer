@@ -1,0 +1,30 @@
+# CSS Box Model Visualizer
+
+An interactive CSS box model. Adjust content size, padding, border, and margin per side, toggle box-sizing, and see a live nested diagram with computed total dimensions plus copyable CSS. Everything runs in your browser with no external dependencies and works offline.
+
+## Live demo
+
+https://0xelitesystem.github.io/box-model-visualizer/
+
+## Features
+
+- Content width and height inputs.
+- Per-side padding, border, and margin inputs (top, right, bottom, left).
+- box-sizing toggle: content-box (default) versus border-box.
+- Live nested diagram with color-coded margin, border, padding, and content layers.
+- Computed totals: content box, border box, and margin box dimensions.
+- A plain-language explanation of how box-sizing changes the math, updated live.
+- Generated CSS with a copy button.
+- Dark-mode toggle and keyboard-usable inputs.
+
+## How it works
+
+The tool reads your per-side values and computes the box in the same way a browser does. With content-box, the width and height you set describe only the content, so padding and border are added on top to get the border box. With border-box, the width and height describe the border box, so the content shrinks to fill what is left after padding and border. Margins are always added outside the border box to get the total space the element occupies. The diagram nests real elements so the layers reflect the actual pixel sizes. No network requests are made.
+
+## Privacy
+
+Everything happens locally in your browser. Nothing is uploaded, logged, or sent anywhere. There are no external scripts, fonts, or stylesheets, so the page works offline. You can confirm by opening your browser DevTools and watching the network tab: no requests are made.
+
+## License
+
+MIT. Copyright 0xelitesystem 2026.

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Box Model Visualizer</title>
+<meta name="description" content="Interactive CSS box model. Adjust content size, padding, border, and margin per side, toggle box-sizing, and see a live nested diagram with computed total dimensions plus copyable CSS. Runs entirely in your browser.">
+<link rel="canonical" href="https://0xelitesystem.github.io/box-model-visualizer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSS Box Model Visualizer">
+<meta property="og:description" content="Interactive CSS box model diagram with per-side controls, box-sizing toggle, computed totals, and copyable CSS. All in your browser.">
+<meta property="og:url" content="https://0xelitesystem.github.io/box-model-visualizer/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CSS Box Model Visualizer",
+  "description": "Interactive CSS box model. Adjust content size, padding, border, and margin per side, toggle box-sizing, and see a live nested diagram with computed total dimensions plus copyable CSS. Runs entirely in your browser.",
+  "url": "https://0xelitesystem.github.io/box-model-visualizer/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "0xelitesystem" }
+}
+</script>
+<style>
+:root {
+  --bg: #fafaf6;
+  --surface: #ffffff;
+  --ink: #0a1d1e;
+  --ink-soft: #2c4a4c;
+  --rule: #c8d4d3;
+  --teal: #0f5c60;
+  --teal-deep: #0a4548;
+  --gold: #b07d2a;
+  --gold-deep: #8a611f;
+  --code-bg: #f0ebe1;
+  --margin-c: #e8c8a0;
+  --border-c: #d9a066;
+  --padding-c: #a7cfa0;
+  --content-c: #7fb0d8;
+}
+[data-theme="dark"] {
+  --bg: #0c1c1d;
+  --surface: #14292a;
+  --ink: #e8ebe6;
+  --ink-soft: #b0c0bd;
+  --rule: #2a4042;
+  --teal: #4ab4ba;
+  --teal-deep: #6dc8ce;
+  --gold: #d4a155;
+  --gold-deep: #e6b876;
+  --code-bg: #0a1718;
+  --margin-c: #6b5636;
+  --border-c: #8a6535;
+  --padding-c: #3f6b3a;
+  --content-c: #35617f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  line-height: 1.55;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--teal);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--teal);
+}
+.tag {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  color: var(--gold-deep);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-theme="dark"] .tag { color: var(--gold); }
+.theme-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.theme-btn:hover { border-color: var(--teal); color: var(--teal); }
+.lede {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.75rem;
+  max-width: 65ch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 1.25rem;
+  border-radius: 3px;
+}
+.panel h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+  color: var(--teal);
+}
+.field-group {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.field-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.field-group > .gl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+.swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-radius: 1px;
+}
+.sw-margin { background: var(--margin-c); }
+.sw-border { background: var(--border-c); }
+.sw-padding { background: var(--padding-c); }
+.sw-content { background: var(--content-c); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.row1 { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+.ctl label {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.25rem;
+  text-transform: lowercase;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+input[type="number"], select {
+  width: 100%;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  padding: 0.4rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  border-radius: 2px;
+}
+input:focus, select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.diagram-wrap { margin-bottom: 1.25rem; }
+.diagram-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+#diagram-area {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1.5rem;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+}
+.bm-layer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bm-margin { background: var(--margin-c); }
+.bm-border { background: var(--border-c); }
+.bm-padding { background: var(--padding-c); }
+.bm-content {
+  background: var(--content-c);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  text-align: center;
+}
+.bm-tag {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.6rem;
+  color: var(--ink);
+  opacity: 0.75;
+}
+.totals {
+  margin-top: 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.25rem;
+}
+.totals .k { color: var(--ink-soft); }
+.totals .v { color: var(--ink); }
+.explain {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: var(--code-bg);
+  border-left: 3px solid var(--teal);
+  padding: 0.85rem 1rem;
+  border-radius: 2px;
+}
+.section {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 1.25rem;
+  border-radius: 3px;
+  margin-top: 1.25rem;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  gap: 0.85rem;
+}
+.section-title { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; }
+.copy-btn { font-size: 0.75rem; padding: 0.4rem 0.85rem; }
+pre {
+  background: var(--code-bg);
+  padding: 0.85rem;
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--ink);
+}
+footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+footer a { color: var(--teal); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  body { padding: 1rem 0.75rem; }
+  h1 { font-size: 1.4rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>CSS Box Model Visualizer</h1>
+    <div class="tag">See margin, border, padding, and content</div>
+  </div>
+  <button class="theme-btn" id="theme-toggle" type="button">Dark</button>
+</header>
+
+<p class="lede">Adjust content size, padding, border, and margin per side, toggle box-sizing, and watch a live nested diagram update. The tool shows the computed total dimensions and generates copyable CSS. Everything runs in your browser.</p>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Dimensions</h2>
+
+    <div class="field-group">
+      <span class="gl"><span class="swatch sw-content"></span>Content</span>
+      <div class="row2">
+        <div class="ctl"><label for="w">width (px)</label><input type="number" id="w" value="200" min="0" max="600"></div>
+        <div class="ctl"><label for="h">height (px)</label><input type="number" id="h" value="120" min="0" max="600"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="gl"><span class="swatch sw-padding"></span>Padding (px)</span>
+      <div class="row2">
+        <div class="ctl"><label for="pt">top</label><input type="number" id="pt" value="16" min="0" max="120"></div>
+        <div class="ctl"><label for="pr">right</label><input type="number" id="pr" value="16" min="0" max="120"></div>
+        <div class="ctl"><label for="pb">bottom</label><input type="number" id="pb" value="16" min="0" max="120"></div>
+        <div class="ctl"><label for="pl">left</label><input type="number" id="pl" value="16" min="0" max="120"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="gl"><span class="swatch sw-border"></span>Border (px)</span>
+      <div class="row2">
+        <div class="ctl"><label for="bt">top</label><input type="number" id="bt" value="4" min="0" max="60"></div>
+        <div class="ctl"><label for="br">right</label><input type="number" id="br" value="4" min="0" max="60"></div>
+        <div class="ctl"><label for="bb">bottom</label><input type="number" id="bb" value="4" min="0" max="60"></div>
+        <div class="ctl"><label for="bl">left</label><input type="number" id="bl" value="4" min="0" max="60"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="gl"><span class="swatch sw-margin"></span>Margin (px)</span>
+      <div class="row2">
+        <div class="ctl"><label for="mt">top</label><input type="number" id="mt" value="20" min="0" max="120"></div>
+        <div class="ctl"><label for="mr">right</label><input type="number" id="mr" value="20" min="0" max="120"></div>
+        <div class="ctl"><label for="mb">bottom</label><input type="number" id="mb" value="20" min="0" max="120"></div>
+        <div class="ctl"><label for="ml">left</label><input type="number" id="ml" value="20" min="0" max="120"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <span class="gl">box-sizing</span>
+      <div class="row1">
+        <div class="ctl">
+          <select id="box-sizing">
+            <option value="content-box">content-box (default)</option>
+            <option value="border-box">border-box</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="diagram-wrap">
+      <div class="diagram-label">Live diagram</div>
+      <div id="diagram-area"></div>
+    </div>
+
+    <div class="totals" id="totals"></div>
+
+    <div class="explain" id="explain"></div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">Generated CSS</div>
+        <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+      </div>
+      <pre id="css-out"></pre>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>CSS Box Model Visualizer. Open source, MIT licensed. No external dependencies, works offline.</div>
+  <div>Built by <a href="https://elitesystem.ai" target="_blank" rel="noopener">elitesystem.ai</a></div>
+</footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+const themeBtn = $("theme-toggle");
+function setTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+}
+themeBtn.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  setTheme(cur === "dark" ? "light" : "dark");
+});
+
+const NUM_IDS = ["w","h","pt","pr","pb","pl","bt","br","bb","bl","mt","mr","mb","ml"];
+function n(id) { const v = parseInt($(id).value, 10); return isNaN(v) || v < 0 ? 0 : v; }
+
+function state() {
+  return {
+    w: n("w"), h: n("h"),
+    pt: n("pt"), pr: n("pr"), pb: n("pb"), pl: n("pl"),
+    bt: n("bt"), br: n("br"), bb: n("bb"), bl: n("bl"),
+    mt: n("mt"), mr: n("mr"), mb: n("mb"), ml: n("ml"),
+    boxSizing: $("box-sizing").value,
+  };
+}
+
+// Compute content, padded, bordered totals given box-sizing semantics.
+function compute(s) {
+  const padX = s.pl + s.pr, padY = s.pt + s.pb;
+  const borX = s.bl + s.br, borY = s.bt + s.bb;
+  let contentW, contentH, borderBoxW, borderBoxH;
+  if (s.boxSizing === "border-box") {
+    // width/height include padding and border. Content is what remains.
+    borderBoxW = s.w;
+    borderBoxH = s.h;
+    contentW = Math.max(0, s.w - padX - borX);
+    contentH = Math.max(0, s.h - padY - borY);
+  } else {
+    // content-box: width/height are the content box.
+    contentW = s.w;
+    contentH = s.h;
+    borderBoxW = s.w + padX + borX;
+    borderBoxH = s.h + padY + borY;
+  }
+  const marginBoxW = borderBoxW + s.ml + s.mr;
+  const marginBoxH = borderBoxH + s.mt + s.mb;
+  return { contentW, contentH, borderBoxW, borderBoxH, marginBoxW, marginBoxH };
+}
+
+function render() {
+  const s = state();
+  const c = compute(s);
+
+  // Build nested diagram: margin > border > padding > content.
+  const area = $("diagram-area");
+  area.innerHTML = "";
+
+  const margin = document.createElement("div");
+  margin.className = "bm-layer bm-margin";
+  margin.style.padding = `${s.mt}px ${s.mr}px ${s.mb}px ${s.ml}px`;
+  const mtag = document.createElement("span"); mtag.className = "bm-tag"; mtag.textContent = "margin"; margin.appendChild(mtag);
+
+  const border = document.createElement("div");
+  border.className = "bm-layer bm-border";
+  border.style.padding = `${s.bt}px ${s.br}px ${s.bb}px ${s.bl}px`;
+  const btag = document.createElement("span"); btag.className = "bm-tag"; btag.textContent = "border"; border.appendChild(btag);
+
+  const padding = document.createElement("div");
+  padding.className = "bm-layer bm-padding";
+  padding.style.padding = `${s.pt}px ${s.pr}px ${s.pb}px ${s.pl}px`;
+  const ptag = document.createElement("span"); ptag.className = "bm-tag"; ptag.textContent = "padding"; padding.appendChild(ptag);
+
+  const content = document.createElement("div");
+  content.className = "bm-layer bm-content";
+  content.style.width = c.contentW + "px";
+  content.style.height = c.contentH + "px";
+  content.textContent = `content ${c.contentW} x ${c.contentH}`;
+
+  padding.appendChild(content);
+  border.appendChild(padding);
+  margin.appendChild(border);
+  area.appendChild(margin);
+
+  // Totals.
+  $("totals").innerHTML =
+    row("Content box", `${c.contentW} x ${c.contentH} px`) +
+    row("Border box (border + padding + content)", `${c.borderBoxW} x ${c.borderBoxH} px`) +
+    row("Margin box (space occupied on the page)", `${c.marginBoxW} x ${c.marginBoxH} px`);
+
+  // Explanation of box-sizing effect.
+  const padX = s.pl + s.pr, borX = s.bl + s.br;
+  if (s.boxSizing === "border-box") {
+    $("explain").innerHTML =
+      `With <code>box-sizing: border-box</code>, the <code>width</code> you set (${s.w}px) is the border box: it already includes padding and border. ` +
+      `Content shrinks to fill what is left: ${s.w} minus ${padX}px padding minus ${borX}px border equals <strong>${c.contentW}px</strong> of content width. ` +
+      `The element occupies exactly ${s.w}px wide before margins, which makes layouts predictable.`;
+  } else {
+    $("explain").innerHTML =
+      `With <code>box-sizing: content-box</code> (the default), the <code>width</code> you set (${s.w}px) is only the content. ` +
+      `Padding and border are added on top: ${s.w} plus ${padX}px padding plus ${borX}px border equals a <strong>${c.borderBoxW}px</strong> border box. ` +
+      `This is why boxes can end up wider than expected. Switch to border-box to make width mean the visible box.`;
+  }
+
+  // Generated CSS.
+  let css = ".box {\n";
+  css += `  box-sizing: ${s.boxSizing};\n`;
+  css += `  width: ${s.w}px;\n`;
+  css += `  height: ${s.h}px;\n`;
+  css += `  padding: ${s.pt}px ${s.pr}px ${s.pb}px ${s.pl}px;\n`;
+  css += `  border-style: solid;\n`;
+  css += `  border-width: ${s.bt}px ${s.br}px ${s.bb}px ${s.bl}px;\n`;
+  css += `  margin: ${s.mt}px ${s.mr}px ${s.mb}px ${s.ml}px;\n`;
+  css += "}\n";
+  $("css-out").textContent = css;
+}
+
+function row(k, v) {
+  return `<div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(v)}</div>`;
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+NUM_IDS.forEach((id) => $(id).addEventListener("input", render));
+$("box-sizing").addEventListener("change", render);
+
+$("copy-btn").addEventListener("click", async () => {
+  const text = $("css-out").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copy-btn").textContent = "Copied";
+    setTimeout(() => ($("copy-btn").textContent = "Copy"), 1200);
+  } catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents($("css-out"));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }
+});
+
+setTheme("light");
+render();
+</script>
+</body>
+</html>

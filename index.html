@@ -217,6 +217,7 @@ input:focus, select:focus { outline: 2px solid var(--teal); outline-offset: 1px;
   color: var(--ink);
   opacity: 0.75;
 }
+[data-theme="dark"] .bm-tag { color: #ffffff; opacity: 1; }
 .totals {
   margin-top: 1.25rem;
   font-family: ui-monospace, SFMono-Regular, monospace;
@@ -366,7 +367,7 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <div class="field-group">
-      <span class="gl">box-sizing</span>
+      <label class="gl" for="box-sizing">box-sizing</label>
       <div class="row1">
         <div class="ctl">
           <select id="box-sizing">

@@ -2,9 +2,18 @@
 
 An interactive CSS box model. Adjust content size, padding, border, and margin per side, toggle box-sizing, and see a live nested diagram with computed total dimensions plus copyable CSS. Everything runs in your browser with no external dependencies and works offline.
 
-## Live demo
+**Live demo:** https://0xelitesystem.github.io/box-model-visualizer/
 
-https://0xelitesystem.github.io/box-model-visualizer/
+## Use
+
+1. Set the content width and height.
+2. Enter padding, border and margin for each side.
+3. Switch box-sizing between content-box and border-box and watch the diagram, totals and explanation update.
+4. Click Copy to take the generated CSS.
+
+## Why this exists
+
+With content-box, the width you set is not the width the element takes up, and the difference is easy to get wrong by a few pixels. This tool shows the math live for both box-sizing modes. It is one HTML file with no tracking and no network calls, MIT licensed.
 
 ## Features
 
@@ -23,7 +32,20 @@ The tool reads your per-side values and computes the box in the same way a brows
 
 ## Privacy
 
-Everything happens locally in your browser. Nothing is uploaded, logged, or sent anywhere. There are no external scripts, fonts, or stylesheets, so the page works offline. You can confirm by opening your browser DevTools and watching the network tab: no requests are made.
+Everything happens locally in your browser. Nothing is uploaded, logged, or sent anywhere. There are no external scripts, fonts, or stylesheets, so the page works offline. You can confirm by opening your browser DevTools and watching the network tab: no requests are made. The only thing the page stores is your light or dark theme choice, in localStorage under the key `theme`.
+
+## Run locally
+
+```
+git clone https://github.com/0xelitesystem/box-model-visualizer
+cd box-model-visualizer
+```
+
+Open `index.html` in any modern browser, or serve the folder with `python -m http.server 8000` and visit http://localhost:8000/.
+
+## Build
+
+No build step. The whole tool is one `index.html` file with inline CSS and JavaScript.
 
 ## More
 

@@ -1,8 +1,8 @@
-# CSS Box Model Visualizer
+# CSS Box Model Explorer
 
 An interactive CSS box model. Adjust content size, padding, border, and margin per side, toggle box-sizing, and see a live nested diagram with computed total dimensions plus copyable CSS. Everything runs in your browser with no external dependencies and works offline.
 
-**Live demo:** https://0xelitesystem.github.io/box-model-visualizer/
+**Live demo:** https://0xelitesystem.github.io/css-box-model-explorer/
 
 ## Use
 
@@ -37,8 +37,8 @@ Everything happens locally in your browser. Nothing is uploaded, logged, or sent
 ## Run locally
 
 ```
-git clone https://github.com/0xelitesystem/box-model-visualizer
-cd box-model-visualizer
+git clone https://github.com/0xelitesystem/css-box-model-explorer
+cd css-box-model-explorer
 ```
 
 Open `index.html` in any modern browser, or serve the folder with `python -m http.server 8000` and visit http://localhost:8000/.
